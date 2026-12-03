@@ -93,7 +93,7 @@ services:
       - "host.docker.internal:host-gateway"
   ### START section - secondary db importer ###
   secondary-db-disciplines-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-disciplines-importer@sha256:2f9bf8677863cf694caaec26a4fdf1150ae26382d1161166946e318370c947ae
+    image: ghcr.io/kneu-messenger-pigeon/secondary-db-disciplines-importer@sha256:31f82002d1e372d21161f3e78d348549cff664805f814f51e869bccefa8d7b44
     restart: always
     networks:
       - pigeon
@@ -107,7 +107,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
   secondary-db-lessons-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-lessons-importer@sha256:906498f52fb59a0deda88350ec13ca863b4a15828725e0acb8e65addc8ad8682
+    image: ghcr.io/kneu-messenger-pigeon/secondary-db-lessons-importer@sha256:6c239269538c1d2d80291f50e9d2939547ee10c0edd76731a6165121b4688d3c
     restart: always
     networks:
       - pigeon
@@ -231,7 +231,7 @@ services:
       timeout: 5s
       retries: 3
   telegram-app:
-    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:e0f3d47aa55cc2706630b1bf516864ac46f5c2fb23b3edc848cbc305be69feaf
+    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:783c0c569af64fb034e3eaf69bfc31497fba4d07e94e063b9376cf7cea077dd9
     restart: always
     networks:
       - pigeon
