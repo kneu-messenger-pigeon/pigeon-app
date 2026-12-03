@@ -55,7 +55,7 @@ jobs:
       - name: rsync deployments
         uses: burnett01/rsync-deployments@v9
         with:
-          switches: -avzrci --delete  --exclude=".*" --exclude="client.key" --exclude="openvpn*"
+          switches: -avzrci --delete  --exclude=".*" --exclude="client.key" --exclude="openvpn*" --exclude="docs/*"
           remote_path: ${{ vars.REMOTE_INTEGRATION_TEST_DIR }}
           remote_host: ${{ vars.SSH_HOST }}
           remote_user: ${{ vars.SSH_USER }}
