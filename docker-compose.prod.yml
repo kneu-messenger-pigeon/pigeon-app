@@ -185,7 +185,7 @@ services:
       score-storage-redis:
         condition: service_healthy
   score-storage-api:
-    image: ghcr.io/kneu-messenger-pigeon/score-storage-api@sha256:090fca66d861e857c963c5a4ab61ec2738a342ae9b9254d0297f9b06b5b0f4c3
+    image: ghcr.io/kneu-messenger-pigeon/score-storage-api@sha256:76c5a19783475e592959c546ca836ea3aeb4cdb63c74cdb03baa6c11387d3b9c
     restart: always
     networks:
       - pigeon
@@ -231,7 +231,7 @@ services:
       timeout: 5s
       retries: 3
   telegram-app:
-    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:783c0c569af64fb034e3eaf69bfc31497fba4d07e94e063b9376cf7cea077dd9
+    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:95a31fe693f5d81c9f8298f432b3113704e2d9be4bfc0100eb08c4be9270225b
     restart: always
     networks:
       - pigeon
@@ -345,4 +345,4 @@ networks:
     driver: bridge
 # image digest for integration testing
 # ghcr.io/kneu-messenger-pigeon/dekanat-db-mock@sha256:0df501f4ddebecbf23ff9f869b6f6cac9fa09b616c6dd9cba5c9410846595ee1
-# ghcr.io/kneu-messenger-pigeon/integration-testing@sha256:566f18ef2247b0778abe5969660e62d122abebf96ae7060b46fc6d9a304fd182
+# ghcr.io/kneu-messenger-pigeon/integration-testing@sha256:db1480b059d57e3bfea99762cc1f6fc3ccc3edaff2be8b763cbef07e4f5200a0
