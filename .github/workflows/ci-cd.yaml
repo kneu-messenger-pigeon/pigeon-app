@@ -26,11 +26,11 @@ jobs:
     outputs:
       change_detected: ${{ steps.detect-changes.outputs.change_detected }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: frenck/action-setup-yq@v1
-      - uses: imjasonh/setup-crane@v0.1
+      - uses: imjasonh/setup-crane@v0.7
       - name: Log in to Docker Hub
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
@@ -43,7 +43,7 @@ jobs:
         id: detect-changes
         run: git diff --name-status docker-compose.prod.yml | grep docker-compose.prod.yml && echo "change_detected=1" >> $GITHUB_OUTPUT || echo "No changes"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: docker-compose.prod.yml
           path: docker-compose.prod.yml
@@ -65,11 +65,11 @@ jobs:
       cancel-in-progress: false
     if: ${{ needs.make-docker-compose-prod.outputs.change_detected }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
           token: ${{ secrets.TOKEN_TO_RUN_GITHUB_ACTION }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: docker-compose.prod.yml
 
