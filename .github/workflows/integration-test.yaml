@@ -29,8 +29,8 @@ jobs:
     name: Integration test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         if: ${{ inputs.is-workflow-call }}
         with:
           name: docker-compose.prod.yml
@@ -39,7 +39,7 @@ jobs:
         run: git diff docker-compose.prod.yml
 
       ## Start section with VPN connections
-      - uses: awalsh128/cache-apt-pkgs-action@latest
+      - uses: awalsh128/cache-apt-pkgs-action@v2
         with:
           packages: openvpn openvpn-systemd-resolved
           version: 1.0
@@ -53,7 +53,7 @@ jobs:
           tls_crypt_key: ${{ secrets.OVPN_TLS_CRYPT_KEY }}
       ## Finish  section with VPN connections
       - name: rsync deployments
-        uses: burnett01/rsync-deployments@6.0.0
+        uses: burnett01/rsync-deployments@v9
         with:
           switches: -avzrci --delete  --exclude=".*" --exclude="client.key" --exclude="openvpn*"
           remote_path: ${{ vars.REMOTE_INTEGRATION_TEST_DIR }}
@@ -62,7 +62,7 @@ jobs:
           remote_key: ${{ secrets.SSH_KEY }}
 
       - name: Execute integration test on remote server
-        uses: appleboy/ssh-action@v0.1.10
+        uses: appleboy/ssh-action@v1
         timeout-minutes: 10
         env:
           INFISICAL_TOKEN: ${{ secrets.INFISICAL_TOKEN_INTEGRATION_TEST }}
@@ -74,9 +74,9 @@ jobs:
           username: ${{ vars.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           envs: INFISICAL_TOKEN,WORKDIR,DOCKER_USER,DOCKER_PASSWORD,DOCKER_COMPOSE
-          script_stop: true
           command_timeout: 25m
           script: |
+            set -e
             grep '"ghcr.io"' ~/.docker/config.json > /dev/null || echo $DOCKER_PASSWORD | docker login ghcr.io -u "$DOCKER_USER" --password-stdin
             mkdir -p "$WORKDIR" && cd "$WORKDIR"
             export INFISICAL_DISABLE_UPDATE_CHECK=true
