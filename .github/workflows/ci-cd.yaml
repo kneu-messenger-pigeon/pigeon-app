@@ -28,6 +28,7 @@ jobs:
   make-docker-compose-prod:
     name: Make docker-compose.prod.yml
     runs-on: ubuntu-latest
+    timeout-minutes: 1
     outputs:
       change_detected: ${{ steps.detect-changes.outputs.change_detected }}
     steps:
