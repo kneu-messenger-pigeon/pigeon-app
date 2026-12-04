@@ -1,7 +1,7 @@
 services:
   # common nginx-gateway to have single public https-entrypoint for all services
   gateway:
-    image: ghcr.io/kneu-messenger-pigeon/gateway@sha256:da230c9f7be165ba62c00afe7f1ad4e2763e7a369fb02085b31262d2a4360323
+    image: ghcr.io/kneu-messenger-pigeon/gateway@sha256:8bca69fb74d2d06c47b659a49032bd858710406a40efbe4a1e35b1d2bb8f3d46
     restart: always
     networks:
       - pigeon
