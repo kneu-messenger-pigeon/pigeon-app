@@ -139,7 +139,7 @@ services:
   ## Fake line to catch by `build-combined-readme.sh` and put into README.md Microservices
   ## image: ghcr.io/kneu-messenger-pigeon/realtime-capture:main
   realtime-importer:
-    image: ghcr.io/kneu-messenger-pigeon/realtime-importer@sha256:32935e03a9d15c4a7ae9c89588c67b1e2b4215a4ddb71f9bb8689fa2ee18287c
+    image: ghcr.io/kneu-messenger-pigeon/realtime-importer@sha256:3c690041cda177c9573b7464ae4d84adabbb95180f96f5c15e5e508c07d55c99
     restart: always
     networks:
       - pigeon
@@ -171,7 +171,7 @@ services:
       timeout: 5s
       retries: 3
   score-storage-writer:
-    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:9305c6a79269a5917cba815b56fa7bdcaadd23ea2730f2a387b935a40eaf2a40
+    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:9f2989701f9514f605c8040541eb5089b953461329afa55bc28eed4b4a52d133
     restart: always
     networks:
       - pigeon
@@ -231,7 +231,7 @@ services:
       timeout: 5s
       retries: 3
   telegram-app:
-    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:85597998944b4707aae0a6b0d8ae4fa725bb4597e36a243f72395dedd2b1b201
+    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:8de73efc26f9949add84c0026ccaf8457537a2763b59efe5b49703b3ddb5b5ea
     restart: always
     networks:
       - pigeon
