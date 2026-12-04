@@ -292,7 +292,7 @@ services:
       authorizer:
         condition: service_healthy
   rclone:
-    image: rclone/rclone@sha256:696c31597e05c443de736f42e11914bb8327dcbb4f3c24efe1dc0d596f9b841f
+    image: rclone/rclone@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
     restart: always
     networks:
       - pigeon
