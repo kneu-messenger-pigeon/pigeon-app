@@ -231,7 +231,7 @@ services:
       timeout: 5s
       retries: 3
   telegram-app:
-    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:d7b611e4f991c17b58f514ac20ff2c0f318efd389fd8292c8442f5ce722402b5
+    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:a9dc24b1b21255d560d221d67a6a173ab8d8c36c45ab2209c88e613bfb7563f3
     restart: always
     networks:
       - pigeon
