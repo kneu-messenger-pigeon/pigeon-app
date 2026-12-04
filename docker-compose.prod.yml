@@ -1,7 +1,7 @@
 services:
   # common nginx-gateway to have single public https-entrypoint for all services
   gateway:
-    image: ghcr.io/kneu-messenger-pigeon/gateway@sha256:8bca69fb74d2d06c47b659a49032bd858710406a40efbe4a1e35b1d2bb8f3d46
+    image: ghcr.io/kneu-messenger-pigeon/gateway@sha256:5b2db8dd202020ac62f9ec76e6eb1fee30e7a770f0e4f403a8ac793c0ca008cd
     restart: always
     networks:
       - pigeon
@@ -158,7 +158,7 @@ services:
         condition: service_healthy
   ### START section - score storage ###
   score-storage-redis:
-    image: redis@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: redis@sha256:3ce533b2b057f74b235d1d8697ae08b1b6ff0a5e16827ea6a377b6365693c7ed
     restart: always
     volumes:
       - score-storage-redis:/data
@@ -171,7 +171,7 @@ services:
       timeout: 5s
       retries: 3
   score-storage-writer:
-    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:9f2989701f9514f605c8040541eb5089b953461329afa55bc28eed4b4a52d133
+    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:ca7c8473ef02a8d6a5c4423769bc6b6c20f30a3a6918e43ecc96c3ae7318671c
     restart: always
     networks:
       - pigeon
@@ -218,7 +218,7 @@ services:
         condition: service_healthy
   ### START section - telegram app ###
   telegram-app-redis:
-    image: redis@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
+    image: redis@sha256:3ce533b2b057f74b235d1d8697ae08b1b6ff0a5e16827ea6a377b6365693c7ed
     restart: always
     volumes:
       - telegram-app-redis:/data
@@ -231,7 +231,7 @@ services:
       timeout: 5s
       retries: 3
   telegram-app:
-    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:8de73efc26f9949add84c0026ccaf8457537a2763b59efe5b49703b3ddb5b5ea
+    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:f11c2ca20479f4dfeb8709521b6d2be5f607a1d720bdd3253ed2b0c90835ae48
     restart: always
     networks:
       - pigeon
@@ -274,7 +274,7 @@ services:
       retries: 2
       start_period: 5s
   healthcheck-pinger:
-    image: ghcr.io/kneu-messenger-pigeon/healthcheck-pinger@sha256:9150189bf9dddb296c93a00fd235a5df2b1a97faa73f6769ac6c20a5a820d085
+    image: ghcr.io/kneu-messenger-pigeon/healthcheck-pinger@sha256:044ade50340447a8a3cce3e523d9ff8c736c666f5b69aae58e35b2485e44df81
     restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -344,5 +344,5 @@ networks:
   pigeon:
     driver: bridge
 # image digest for integration testing
-# ghcr.io/kneu-messenger-pigeon/dekanat-db-mock@sha256:0df501f4ddebecbf23ff9f869b6f6cac9fa09b616c6dd9cba5c9410846595ee1
+# ghcr.io/kneu-messenger-pigeon/dekanat-db-mock@sha256:6b35c672c56096cae30fae7112896e1cfbca79f32f84c53ffeac2931e1f3619d
 # ghcr.io/kneu-messenger-pigeon/integration-testing@sha256:de5a5d3e0287dc5c232c3c3fd72995594638a3f862d331313846d87020220fa1
