@@ -344,5 +344,5 @@ networks:
   pigeon:
     driver: bridge
 # image digest for integration testing
-# ghcr.io/kneu-messenger-pigeon/dekanat-db-mock@sha256:6b35c672c56096cae30fae7112896e1cfbca79f32f84c53ffeac2931e1f3619d
+# ghcr.io/kneu-messenger-pigeon/dekanat-db-mock@sha256:e895dbff73608cdf0fdf86b202e8bd6088108c300de2ef4cae38963aa7c596c8
 # ghcr.io/kneu-messenger-pigeon/integration-testing@sha256:de5a5d3e0287dc5c232c3c3fd72995594638a3f862d331313846d87020220fa1
