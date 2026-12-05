@@ -158,7 +158,7 @@ services:
         condition: service_healthy
   ### START section - score storage ###
   score-storage-redis:
-    image: redis@sha256:3ce533b2b057f74b235d1d8697ae08b1b6ff0a5e16827ea6a377b6365693c7ed
+    image: redis@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
     restart: always
     volumes:
       - score-storage-redis:/data
@@ -218,7 +218,7 @@ services:
         condition: service_healthy
   ### START section - telegram app ###
   telegram-app-redis:
-    image: redis@sha256:3ce533b2b057f74b235d1d8697ae08b1b6ff0a5e16827ea6a377b6365693c7ed
+    image: redis@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
     restart: always
     volumes:
       - telegram-app-redis:/data
