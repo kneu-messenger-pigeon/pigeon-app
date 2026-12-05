@@ -8,7 +8,7 @@ Implementation of a bot that sends students notifications with new scores added 
 Architecturally it is designed as a cross-platform solution (for any messanger). It provides an internal event bus (Kafka) with new scores events, score data  REST API, and a framework to make a bot for any messengers. For now, only the Telegram bot is implemented.
 
 ## Key points
- 1. Microservice architecture
+ 1. Modular monolith
  2. Event-based architecture: Kafka event bus and SQS.
  3. REST API
  4. 100% Unit test coverage
