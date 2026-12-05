@@ -1,7 +1,7 @@
 services:
   # common nginx-gateway to have single public https-entrypoint for all services
   gateway:
-    image: ghcr.io/kneu-messenger-pigeon/gateway@sha256:e3d1b64aa62cf92a916430f82a7523d750a17bc9b4d79203ebb2c390001e862c
+    image: ghcr.io/kneu-messenger-pigeon/gateway@sha256:c2ea0b5d244693edef849998337762a41dd2e35278582b0dfda821ed7374f2cb
     restart: always
     networks:
       - pigeon
@@ -46,7 +46,7 @@ services:
       retries: 5
       start_period: 45s
   init-kafka:
-    image: ghcr.io/kneu-messenger-pigeon/init-kafka@sha256:074a31a41ec145f2df4287a9eddee133a5bfb354be1e2d1e60d73a48897b2d86
+    image: ghcr.io/kneu-messenger-pigeon/init-kafka@sha256:1597efc6a9bbb6bfa93b1710395bb183ef5a6609cfbe1fdccf0781d6838af85c
     networks:
       - pigeon
     environment:
@@ -73,7 +73,7 @@ services:
 
   ### START Pigeon microservices ###
   secondary-db-watcher:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-watcher@sha256:d33d89a7fbd3c9c9ddf29853a6ba7a4fa373b1f06dc90fc8fb22a52a8ea87de3
+    image: ghcr.io/kneu-messenger-pigeon/secondary-db-watcher@sha256:c0acbc2363faea16a88d6f1a41d2c1538052aa4a7db89f3bd6433e1342a45c93
     restart: always
     volumes:
       - "secondary-db-watcher-storage:/storage"
@@ -93,7 +93,7 @@ services:
       - "host.docker.internal:host-gateway"
   ### START section - secondary db importer ###
   secondary-db-disciplines-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-disciplines-importer@sha256:b67a70ab6ae3130ee229cdd25137a36c7f675ec2cc51e40e2c07cb41f647ff82
+    image: ghcr.io/kneu-messenger-pigeon/secondary-db-disciplines-importer@sha256:81c93b53acb970f076824611fb709cd1a3e2fdf47aaa2df2765dc18d892aa724
     restart: always
     networks:
       - pigeon
@@ -107,7 +107,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
   secondary-db-lessons-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-lessons-importer@sha256:8d3f0c86fe1b32b8c6aaaf8381ee2d6d9d35cfb002275efef6fe8e57686efacd
+    image: ghcr.io/kneu-messenger-pigeon/secondary-db-lessons-importer@sha256:6857640199aef1c40bc47c477b7ad9fbc5df26782f2a832704704fbde086d91a
     restart: always
     networks:
       - pigeon
@@ -121,7 +121,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
   secondary-db-scores-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-scores-importer@sha256:a7dbafa1abaf7c2f2ad482f933568af91b7e6f2162f85bde3df4615a2efafa2b
+    image: ghcr.io/kneu-messenger-pigeon/secondary-db-scores-importer@sha256:a591aca69e0be43f35413023aca9cc7fdbfe1b2baa25b14b5e219242328d7066
     restart: always
     networks:
       - pigeon
@@ -139,7 +139,7 @@ services:
   ## Fake line to catch by `build-combined-readme.sh` and put into README.md Microservices
   ## image: ghcr.io/kneu-messenger-pigeon/realtime-capture:main
   realtime-importer:
-    image: ghcr.io/kneu-messenger-pigeon/realtime-importer@sha256:3c690041cda177c9573b7464ae4d84adabbb95180f96f5c15e5e508c07d55c99
+    image: ghcr.io/kneu-messenger-pigeon/realtime-importer@sha256:ae951e57a6dc351e740c8da84ca2a5cf0015528b8e78158899f5c9e8e1ce0541
     restart: always
     networks:
       - pigeon
@@ -171,7 +171,7 @@ services:
       timeout: 5s
       retries: 3
   score-storage-writer:
-    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:ca7c8473ef02a8d6a5c4423769bc6b6c20f30a3a6918e43ecc96c3ae7318671c
+    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:1018b3952735d95c44200ade88a06c73326060b754380d465b810865c10a1d12
     restart: always
     networks:
       - pigeon
@@ -185,7 +185,7 @@ services:
       score-storage-redis:
         condition: service_healthy
   score-storage-api:
-    image: ghcr.io/kneu-messenger-pigeon/score-storage-api@sha256:4c3ef255b2285e8c1882e6d8be8f819fc58e3d8c91e05ae55dca5803b8ec9eee
+    image: ghcr.io/kneu-messenger-pigeon/score-storage-api@sha256:172b8e121bfd7c9361552b0e1368f9a4d21c40288af4f7f1d69e4a9c9476b70b
     restart: always
     networks:
       - pigeon
@@ -199,7 +199,7 @@ services:
   ### END section - score storage ###
 
   authorizer:
-    image: ghcr.io/kneu-messenger-pigeon/authorizer@sha256:f7a189d4fdc4cf9b7d14b1b14fdb85234a88e3715edd4c4a3a443091ccc608a7
+    image: ghcr.io/kneu-messenger-pigeon/authorizer@sha256:631ef71d2af872e601e211393e3d960a8109697152b7efe97e6244a3836030a2
     restart: always
     networks:
       - pigeon
@@ -231,7 +231,7 @@ services:
       timeout: 5s
       retries: 3
   telegram-app:
-    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:f11c2ca20479f4dfeb8709521b6d2be5f607a1d720bdd3253ed2b0c90835ae48
+    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:0c358076642046b54942711e7b2590dd9aa246ad06e3b66447095520c9c4944f
     restart: always
     networks:
       - pigeon
@@ -274,7 +274,7 @@ services:
       retries: 2
       start_period: 5s
   healthcheck-pinger:
-    image: ghcr.io/kneu-messenger-pigeon/healthcheck-pinger@sha256:22de9d5171f43192bd527e3be9f3eefb1d3233606a83630f53cf0203f1bb6fc0
+    image: ghcr.io/kneu-messenger-pigeon/healthcheck-pinger@sha256:db76aab6eeef52b57d0ccedec87fdae2995b9e1fd5a4e64ee4da97a1ac221830
     restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -344,5 +344,5 @@ networks:
   pigeon:
     driver: bridge
 # image digest for integration testing
-# ghcr.io/kneu-messenger-pigeon/dekanat-db-mock@sha256:e895dbff73608cdf0fdf86b202e8bd6088108c300de2ef4cae38963aa7c596c8
-# ghcr.io/kneu-messenger-pigeon/integration-testing@sha256:de5a5d3e0287dc5c232c3c3fd72995594638a3f862d331313846d87020220fa1
+# ghcr.io/kneu-messenger-pigeon/dekanat-db-mock@sha256:f5b32e146e4c527ad0a2a5da82e14cfb0b9906bc8534492ba6f8fafc39433453
+# ghcr.io/kneu-messenger-pigeon/integration-testing@sha256:b38ebae5b37f7593a823d025eb4e3f5a10dd16567cf82acf87eb4b653f96f7c3
