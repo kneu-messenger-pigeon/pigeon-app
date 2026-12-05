@@ -168,7 +168,7 @@ services:
 
   ### START section - score storage ###
   score-storage-redis:
-    image: redis:7.2.3-alpine3.18
+    image: redis:8.12.1-alpine3.23
     restart: always
     volumes:
       - score-storage-redis:/data
@@ -237,7 +237,7 @@ services:
 
   ### START section - telegram app ###
   telegram-app-redis:
-    image: redis:7.2.3-alpine3.18
+    image: redis:8.12.1-alpine3.23
     restart: always
     volumes:
       - telegram-app-redis:/data
