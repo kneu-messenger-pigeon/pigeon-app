@@ -1,7 +1,7 @@
 services:
   # common nginx-gateway to have single public https-entrypoint for all services
   gateway:
-    image: ghcr.io/kneu-messenger-pigeon/gateway@sha256:5b2db8dd202020ac62f9ec76e6eb1fee30e7a770f0e4f403a8ac793c0ca008cd
+    image: ghcr.io/kneu-messenger-pigeon/gateway@sha256:e3d1b64aa62cf92a916430f82a7523d750a17bc9b4d79203ebb2c390001e862c
     restart: always
     networks:
       - pigeon
@@ -158,7 +158,7 @@ services:
         condition: service_healthy
   ### START section - score storage ###
   score-storage-redis:
-    image: redis@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
+    image: redis@sha256:3ce533b2b057f74b235d1d8697ae08b1b6ff0a5e16827ea6a377b6365693c7ed
     restart: always
     volumes:
       - score-storage-redis:/data
@@ -218,7 +218,7 @@ services:
         condition: service_healthy
   ### START section - telegram app ###
   telegram-app-redis:
-    image: redis@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
+    image: redis@sha256:3ce533b2b057f74b235d1d8697ae08b1b6ff0a5e16827ea6a377b6365693c7ed
     restart: always
     volumes:
       - telegram-app-redis:/data
@@ -274,7 +274,7 @@ services:
       retries: 2
       start_period: 5s
   healthcheck-pinger:
-    image: ghcr.io/kneu-messenger-pigeon/healthcheck-pinger@sha256:044ade50340447a8a3cce3e523d9ff8c736c666f5b69aae58e35b2485e44df81
+    image: ghcr.io/kneu-messenger-pigeon/healthcheck-pinger@sha256:22de9d5171f43192bd527e3be9f3eefb1d3233606a83630f53cf0203f1bb6fc0
     restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
