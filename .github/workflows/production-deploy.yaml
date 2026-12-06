@@ -35,7 +35,6 @@ jobs:
       COMPOSE_URL: https://${{ github.token }}@raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/docker-compose.prod.yml
       SCRIPT_URL: https://${{ github.token }}@raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/bin/run-production.sh
     steps:
-      - uses: frenck/action-setup-yq@v1
       # the action of the pigeon monorepo, shared with its browser tests
       - name: Connect to VPN
         id: vpn
