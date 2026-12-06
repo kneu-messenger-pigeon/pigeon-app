@@ -98,8 +98,8 @@ while IFS= read -r LINE; do
   if [ "$LINE" == "[comment]: <> (Start packages list)" ]; then
     packagesListStarted=true
     echo ""
-    echo "| Package | Test status | Codecov |"
-    echo "|---------|-------------|---------|"
+    echo "| Package | Release status | Codecov |"
+    echo "|---------|----------------|---------|"
     package_rows
     echo ""
     packagesListWritten=true
