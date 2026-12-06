@@ -85,7 +85,7 @@ services:
     image: ghcr.io/kneu-messenger-pigeon/secondary-db-importer:main
     restart: always
     volumes:
-      - "secondary-db-watcher-storage:/storage"
+      - "secondary-db-importer-storage:/storage"
     networks:
       - pigeon
     environment:
@@ -321,9 +321,10 @@ volumes:
   redpanda_data:
     driver: local
 
-  # The state of the watcher in secondary-db-importer. Keep the name: under another one the
-  # watcher starts with no state and the whole education year is imported again.
-  secondary-db-watcher-storage:
+  # The state of the watcher in secondary-db-importer, which runs as nobody. Keep the name: under
+  # another one the watcher starts with no state, and all the secondary DB holds is imported again.
+  # It is not secondary-db-watcher-storage, whose files belong to root.
+  secondary-db-importer-storage:
     driver: local
 
   realtime-importer-storage:
