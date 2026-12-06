@@ -132,7 +132,7 @@ services:
       timeout: 5s
       retries: 3
   score-storage-writer:
-    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:23457eb799f3886e84f2e2454065c9c2def3c33f9fcca2513749bc75096a8e6d
+    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:6ce739f1819768b6db6f917ca940abbf6e318f1c353c73553910bd86793c8b81
     restart: always
     networks:
       - pigeon
