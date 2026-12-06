@@ -31,9 +31,17 @@ jobs:
     timeout-minutes: 1
     outputs:
       change_detected: ${{ steps.detect-changes.outputs.change_detected }}
+    env:
+      # A version of its own: with "latest", the action asks the GitHub API without a token,
+      # which fails when the runner's address is rate limited (CI/CD run 47619531732).
+      # The same yq also formats docker-compose.prod.yml the same way.
+      # renovate: datasource=github-releases depName=mikefarah/yq
+      YQ_VERSION: v4.54.3
     steps:
       - uses: actions/checkout@v7
       - uses: frenck/action-setup-yq@v1
+        with:
+          version: ${{ env.YQ_VERSION }}
       - uses: imjasonh/setup-crane@v0.7
       - name: Log in to Docker Hub
         uses: docker/login-action@v4
