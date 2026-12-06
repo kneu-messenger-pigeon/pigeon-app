@@ -46,7 +46,7 @@ services:
       retries: 5
       start_period: 45s
   init-kafka:
-    image: ghcr.io/kneu-messenger-pigeon/init-kafka@sha256:0043c591ecbf3683b10e49a5c06e44c930770482083689da85e581fdfa0c7639
+    image: ghcr.io/kneu-messenger-pigeon/init-kafka@sha256:c1df6e5bfde28fde454f31d3c39c4d6107ba1fcdf5602ae0e2b8492347bf9ff4
     networks:
       - pigeon
     environment:
@@ -77,7 +77,7 @@ services:
   # One process: the watcher of the secondary DB and the disciplines, lessons and scores
   # importers, which were four services before.
   secondary-db-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-importer@sha256:29045958d280c0b0cf2a8edc7cf95b408e090dad3c28ebc9c2ffefc863685c9f
+    image: ghcr.io/kneu-messenger-pigeon/secondary-db-importer@sha256:93fb9918244922c926ab0f8c75e7bb8e22783d011a9fa5d5fa13858b4490e838
     restart: always
     volumes:
       - "secondary-db-importer-storage:/storage"
@@ -100,7 +100,7 @@ services:
   ## Fake line to catch by `build-combined-readme.sh` and put into README.md Services
   ## image: ghcr.io/kneu-messenger-pigeon/realtime-capture:main
   realtime-importer:
-    image: ghcr.io/kneu-messenger-pigeon/realtime-importer@sha256:6eea0360dee72d54f7f9b2fe9f5ebffc51425ffcd9425fefe0a16ace3b276f1a
+    image: ghcr.io/kneu-messenger-pigeon/realtime-importer@sha256:3fe6838cea8eb19db061b992163d26ef05d80c263bb28879ccfe0774bfed3ba7
     restart: always
     networks:
       - pigeon
@@ -132,7 +132,7 @@ services:
       timeout: 5s
       retries: 3
   score-storage-writer:
-    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:6ce739f1819768b6db6f917ca940abbf6e318f1c353c73553910bd86793c8b81
+    image: ghcr.io/kneu-messenger-pigeon/storage-writer@sha256:39d75e8b6206677e6e210652ebd2260f641cef746dd32cf07f78046e2e996a82
     restart: always
     networks:
       - pigeon
@@ -160,7 +160,7 @@ services:
   ### END section - score storage ###
 
   authorizer:
-    image: ghcr.io/kneu-messenger-pigeon/authorizer@sha256:1933ab22d6ad43247305e4f7c6ac622b0bba9dac016ab3b07cdfc90addde9755
+    image: ghcr.io/kneu-messenger-pigeon/authorizer@sha256:c15f55dd6b1146306903e146241317bb766f90ecf40baa0063b61bd87b579dce
     restart: always
     networks:
       - pigeon
@@ -192,7 +192,7 @@ services:
       timeout: 5s
       retries: 3
   telegram-app:
-    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:dd2b26dd5d5d61a0216ba87ae974d979185e61c7edeaa13e703f753ec75c2a3a
+    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:48ee433f2e39b7658b5f203ca89aae9a1b9ee66d653ba975b744ba95281c4765
     restart: always
     networks:
       - pigeon
@@ -308,4 +308,4 @@ networks:
     driver: bridge
 # image digest for integration testing
 # ghcr.io/kneu-messenger-pigeon/dekanat-db-mock@sha256:2f9b1bcc7f30ccb19d2595ce279cf3fe395350a010a91a0c5a7eeaba72b96370
-# ghcr.io/kneu-messenger-pigeon/integration-testing@sha256:8c398d68ed175552f0264e32c4b408d2bc28e239af55890d5bf4d6a74c71c363
+# ghcr.io/kneu-messenger-pigeon/integration-testing@sha256:dbb5eb7b0c8523ed4f88f3d814ed782eec6e695a4ac8d4f2fe4df1741e292e81
