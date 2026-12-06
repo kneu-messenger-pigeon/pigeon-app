@@ -43,7 +43,7 @@
 ### Чому не через `SessionId`
 
 `SessionId` існує тільки на realtime-шляху (перехоплення форми журналу).
-У `secondary-db-*-importer` жодної форми й сесії немає — там довелося б робити
+У `secondary-db-importer` жодної форми й сесії немає — там довелося б робити
 окрему евристику. Групування за `(student, lesson)` виводиться з самих даних
 і працює ідентично на обох шляхах.
 
@@ -56,7 +56,7 @@
 const ScoreSelectOrderBy = ` ORDER BY ID_OBJ, XI_2, XI_4 ASC`
 ```
 
-Той самий порядок — у запиті `services/secondary-db-scores-importer/importer.go`.
+Той самий порядок — у запиті `services/secondary-db-importer/scores/importer.go`.
 
 Сортування за (студент, заняття, півпара) вже гарантує, що обидві півпари одного
 студента лежать у результаті **сусідніми рядками**. Індекс під це підібраний,
@@ -166,8 +166,8 @@ Feed сповіщень **уже ключується тією грануляр�
 одразу після запису. Це ≈ 1 400 груп за семестр, ≈ 0.2% усіх груп.
 Якщо збереження — одна транзакція, обидві півпари стають видимими разом, і розрізу немає.
 
-**Secondary** (раз на 600 с). `secondary-db-scores-importer` читає знімок діапазоном
-`REGDATE BETWEEN` попередній і поточний час знімка від `secondary-db-watcher`, без watermark.
+**Secondary** (раз на 600 с). Імпортер оцінок у `secondary-db-importer` читає знімок діапазоном
+`REGDATE BETWEEN` попередній і поточний час знімка від його watcher-а, без watermark.
 Розріз — ≈ 22 мс / 600 с, шум. Діапазони понад 8.5 год (після простою) ріжуться на 8-годинні шматки,
 межі яких обрізані до секунди: рядки в частках секунди перед внутрішньою межею не потрапляють у жоден шматок.
 
@@ -317,5 +317,5 @@ if event.Timestamp <= importer.cache.Get(event.GetLessonId(), event.IsCustomGrou
 
 ## Суміжне
 
-- `secondary-db-watcher` і три `secondary-db-*-importer` зливаються в один сервіс `secondary-db-importer`
-  (спільний DSN, спільний тригер, спільне знання схеми) — у роботі, гілка `feat/secondary-db-importer` монорепо.
+- `secondary-db-watcher` і три `secondary-db-*-importer` злиті в один сервіс `secondary-db-importer`
+  (спільний DSN, спільний тригер, спільне знання схеми): [pigeon#15](https://github.com/kneu-messenger-pigeon/pigeon/pull/15).
