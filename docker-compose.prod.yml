@@ -72,11 +72,15 @@ services:
   ### END section - kafka and related ##
 
   ### START Pigeon services ###
-  secondary-db-watcher:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-watcher@sha256:a7bce4d55a8c3e5d7417b23ca565429bc587304a1c61efb1e80ed207360cc660
+
+  ### START section - secondary db importer ###
+  # One process: the watcher of the secondary DB and the disciplines, lessons and scores
+  # importers, which were four services before.
+  secondary-db-importer:
+    image: ghcr.io/kneu-messenger-pigeon/secondary-db-importer@sha256:94014811c12fea19845772ad7a01778f85f1d6d78faaf7173a7ba42e420fa545
     restart: always
     volumes:
-      - "secondary-db-watcher-storage:/storage"
+      - "secondary-db-importer-storage:/storage"
     networks:
       - pigeon
     environment:
@@ -85,49 +89,6 @@ services:
       - PAUSE_AFTER_SUCCESS=600
       - PAUSE_AFTER_ERROR=60
       - ERROR_COUNT_TO_BREAK=3
-      - SECONDARY_DEKANAT_DB_DSN=${SECONDARY_DEKANAT_DB_DSN}
-    depends_on:
-      redpanda:
-        condition: service_healthy
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-  ### START section - secondary db importer ###
-  secondary-db-disciplines-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-disciplines-importer@sha256:81c93b53acb970f076824611fb709cd1a3e2fdf47aaa2df2765dc18d892aa724
-    restart: always
-    networks:
-      - pigeon
-    environment:
-      #      - INFISICAL_TOKEN=$INFISICAL_TOKEN
-      - KAFKA_HOST=redpanda:9092
-      - SECONDARY_DEKANAT_DB_DSN=${SECONDARY_DEKANAT_DB_DSN}
-    depends_on:
-      redpanda:
-        condition: service_healthy
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-  secondary-db-lessons-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-lessons-importer@sha256:6857640199aef1c40bc47c477b7ad9fbc5df26782f2a832704704fbde086d91a
-    restart: always
-    networks:
-      - pigeon
-    environment:
-      #      - INFISICAL_TOKEN=$INFISICAL_TOKEN
-      - KAFKA_HOST=redpanda:9092
-      - SECONDARY_DEKANAT_DB_DSN=${SECONDARY_DEKANAT_DB_DSN}
-    depends_on:
-      redpanda:
-        condition: service_healthy
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-  secondary-db-scores-importer:
-    image: ghcr.io/kneu-messenger-pigeon/secondary-db-scores-importer@sha256:a591aca69e0be43f35413023aca9cc7fdbfe1b2baa25b14b5e219242328d7066
-    restart: always
-    networks:
-      - pigeon
-    environment:
-      #      - INFISICAL_TOKEN=$INFISICAL_TOKEN
-      - KAFKA_HOST=redpanda:9092
       - SECONDARY_DEKANAT_DB_DSN=${SECONDARY_DEKANAT_DB_DSN}
     depends_on:
       redpanda:
@@ -330,7 +291,10 @@ services:
 volumes:
   redpanda_data:
     driver: local
-  secondary-db-watcher-storage:
+  # The state of the watcher in secondary-db-importer, which runs as nobody. Keep the name: under
+  # another one the watcher starts with no state, and all the secondary DB holds is imported again.
+  # It is not secondary-db-watcher-storage, whose files belong to root.
+  secondary-db-importer-storage:
     driver: local
   realtime-importer-storage:
     driver: local
