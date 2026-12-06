@@ -199,7 +199,7 @@ services:
   ### END section - score storage ###
 
   authorizer:
-    image: ghcr.io/kneu-messenger-pigeon/authorizer@sha256:631ef71d2af872e601e211393e3d960a8109697152b7efe97e6244a3836030a2
+    image: ghcr.io/kneu-messenger-pigeon/authorizer@sha256:2b7d68c7b0f1a298beb8fe1a51fa152e8fa8553033b6f194b840b54985d4b12e
     restart: always
     networks:
       - pigeon
@@ -231,7 +231,7 @@ services:
       timeout: 5s
       retries: 3
   telegram-app:
-    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:0c358076642046b54942711e7b2590dd9aa246ad06e3b66447095520c9c4944f
+    image: ghcr.io/kneu-messenger-pigeon/telegram-app@sha256:17431d4c90d3644ee8c9072e4a7c9b1e2a5921bfe5c7cdfe52f5c0b0b8e18f23
     restart: always
     networks:
       - pigeon
