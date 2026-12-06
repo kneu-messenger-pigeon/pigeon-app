@@ -14,8 +14,8 @@ Architecturally it is designed as a cross-platform solution (for any messanger).
  4. 100% Unit test coverage
  5. Automatical integration testing. Includes browser automatization for JavaScript.
  6. CI/CD flow:
-    -  Microservice unit test
-    -  Microservice image build
+    -  Service unit test
+    -  Service image build
     -  Build new application docker-compose.yml with latest sha256-hash of docker-images
     -  Test application build with integration test
     -  Commit new image hashes into docker-conpose.prod.yml
@@ -24,7 +24,7 @@ Architecturally it is designed as a cross-platform solution (for any messanger).
   8. Reliability and stability monitoring: VictoriaMetrics with Grafana dashboard and alerting by key product metrics.
   9. Codecov report for code coverage analysis.
 
-## Microservices
+## Services
 [comment]: <> (Start service list)
 
 | Service | Release status | Codecov |
