@@ -46,7 +46,7 @@ services:
       retries: 5
       start_period: 45s
   init-kafka:
-    image: ghcr.io/kneu-messenger-pigeon/init-kafka@sha256:070566a1118d0828bc0c01e90b9149bd75041193e8753c48e215381564354bee
+    image: ghcr.io/kneu-messenger-pigeon/init-kafka@sha256:6761e62fd7638683dc5b98c8e83d2987b037abffb045a189c6916ba35b1a6952
     networks:
       - pigeon
     environment:
