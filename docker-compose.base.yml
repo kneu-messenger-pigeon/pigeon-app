@@ -76,7 +76,7 @@ services:
       - pigeon
   ### END section - kafka and related ##
 
-  ### START Pigeon microservices ###
+  ### START Pigeon services ###
 
   secondary-db-watcher:
     image: ghcr.io/kneu-messenger-pigeon/secondary-db-watcher:main
@@ -145,7 +145,7 @@ services:
       - "host.docker.internal:host-gateway"
   ### END section - secondary db importer ###
 
-  ## Fake line to catch by `build-combined-readme.sh` and put into README.md Microservices
+  ## Fake line to catch by `build-combined-readme.sh` and put into README.md Services
   ## image: ghcr.io/kneu-messenger-pigeon/realtime-capture:main
   realtime-importer:
     image: ghcr.io/kneu-messenger-pigeon/realtime-importer:main
@@ -280,7 +280,7 @@ services:
         condition: service_healthy
   ### END section - telegram app ###
 
-  ### END Pigeon microservices ###
+  ### END Pigeon services ###
 
   ### START section - utilities ###
 
