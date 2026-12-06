@@ -234,7 +234,7 @@ services:
       retries: 2
       start_period: 5s
   healthcheck-pinger:
-    image: ghcr.io/kneu-messenger-pigeon/healthcheck-pinger@sha256:54d9d108eb5a9b2e790b873ec09b622c688341665157d628e165dd6ced05af77
+    image: ghcr.io/kneu-messenger-pigeon/healthcheck-pinger@sha256:ffc7ec48e92aa061d6cf1677f635a7ba75a8d4a35659a64f32fc6cb45aaf226a
     restart: always
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
